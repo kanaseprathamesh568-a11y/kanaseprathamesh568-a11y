@@ -7,6 +7,20 @@ import math
 from comic import *
 
 
+def box_head():
+    """The character: a taped cardboard box with a face."""
+    body = ""
+    body += f'<path d="M592 218l26-30h132l-20 30Z" fill="#7fdcff" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+    body += f'<path d="M730 218l20-30v112l-20 42Z" fill="#0079b0" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
+    body += f'<rect x="592" y="218" width="138" height="124" fill="{CYAN}" stroke="{INK}" stroke-width="4"/>'
+    body += f'<path d="M650 218l18-30h22l-16 30v26l-6-5-6 5-6-5-6 5Z" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
+    for ex in (612, 676):
+        body += (f'<g class="lid c"><rect x="{ex}" y="258" width="36" height="34" fill="{INK}"/>'
+                 f'<g class="look"><rect x="{ex + 13}" y="263" width="16" height="16" fill="{WHITE}"/></g></g>')
+    body += f'<path d="M634 314q26 14 54-2" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/>'
+    return body
+
+
 def cover():
     W, H = 840, 440
     lines = ["I am here to build and chill.", "I turn messy data into clean APIs.", "I build AI tools in Python."]
@@ -49,15 +63,7 @@ def cover():
     # the box-head at his laptop
     body += f'<path d="M560 445C566 372 606 344 668 344S770 372 776 445Z" fill="{INK}"/>'
     body += f'<path d="M640 346l-6 44M696 346l6 44" stroke="{MAGENTA}" stroke-width="5" stroke-linecap="round"/>'
-    body += '<g class="head">'
-    body += f'<path d="M592 218l26-30h132l-20 30Z" fill="#7fdcff" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
-    body += f'<path d="M730 218l20-30v112l-20 42Z" fill="#0079b0" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
-    body += f'<rect x="592" y="218" width="138" height="124" fill="{CYAN}" stroke="{INK}" stroke-width="4"/>'
-    body += f'<path d="M650 218l18-30h22l-16 30v26l-6-5-6 5-6-5-6 5Z" fill="{PAPER}" stroke="{INK}" stroke-width="3" stroke-linejoin="round"/>'
-    for ex in (612, 676):
-        body += (f'<g class="lid c"><rect x="{ex}" y="258" width="36" height="34" fill="{INK}"/>'
-                 f'<g class="look"><rect x="{ex + 13}" y="263" width="16" height="16" fill="{WHITE}"/></g></g>')
-    body += f'<path d="M634 314q26 14 54-2" fill="none" stroke="{INK}" stroke-width="5" stroke-linecap="round"/></g>'
+    body += f'<g class="head">{box_head()}</g>'
     body += f'<g class="h1"><circle cx="584" cy="412" r="19" fill="{PAPER}" stroke="{INK}" stroke-width="4"/></g>'
     body += f'<g class="h2"><circle cx="752" cy="412" r="19" fill="{PAPER}" stroke="{INK}" stroke-width="4"/></g>'
     body += f'<path d="M596 372h144l10 72H586Z" fill="{WHITE}" stroke="{INK}" stroke-width="4" stroke-linejoin="round"/>'
@@ -81,6 +87,16 @@ def cover():
                  f'/><rect x="{bx + 26}" y="{by + 20}" width="4" height="34" fill="{MAGENTA}"/></g></g>')
     body += "</g>"
     return page(W, H, "Prathamesh Kanase", css, body, YELLOW)
+
+
+def avatar():
+    """Profile picture. Kept inside a circle, because GitHub crops it to one."""
+    body = f'<rect x="530" y="130" width="280" height="280" fill="{YELLOW}"/>' + rays(668, 262, 260, 16, "#ffcb00")
+    body += halftone(530, 250, 810, 410, 11, MAGENTA, lambda x, y: (y - 268) / 105)
+    body += f'<path d="M548 420C556 366 604 342 668 342S780 366 788 420Z" fill="{INK}"/>'
+    body += f'<path d="M640 344l-5 46M696 344l5 46" stroke="{MAGENTA}" stroke-width="6" stroke-linecap="round"/>'
+    save("avatar.svg", f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="538 136 264 264" width="1000" height="1000" role="img">'
+         f"<title>A character with a blue cardboard box for a head</title>{body}{box_head()}</svg>\n")
 
 
 def panel(name, title, kind, words, tint, art, css):
@@ -230,6 +246,6 @@ def button(name, label, fill):
 
 if __name__ == "__main__":
     save("cover.svg", cover())
-    merged(); datasetu(); sikora(); wards(); ev(); skills()
+    avatar(); merged(); datasetu(); sikora(); wards(); ev(); skills()
     button("button-portfolio.svg", "Read my portfolio", YELLOW)
     button("button-linkedin.svg", "LinkedIn", CYAN)
