@@ -1,12 +1,12 @@
 <!-- The artwork is drawn by scripts/draw.py. The skyline redraws itself every day (.github/workflows/skyline.yml). -->
 <p align="center">
-<a href="https://github.com/kanaseprathamesh568-a11y/my-portfolio-"><img src="art/cover.svg" width="804" alt="Prathamesh Kanase, drawn as a comic cover. A character with a box for a head types on a laptop and says: I am here to build and chill. I turn messy data into clean APIs. I build AI tools in Python."></a>
+<a href="https://kanaseprathamesh568-a11y.github.io/my-portfolio-/"><img src="art/cover.svg" width="804" alt="Prathamesh Kanase, drawn as a comic cover. A character with a box for a head types on a laptop and says: I am here to build and chill. I turn messy data into clean APIs. I build AI tools in Python."></a>
 </p>
 
 <p align="center">First-year B.Tech CSE (AI &amp; ML) student at Newton School of Technology, S-VYASA.</p>
 
 <p align="center">
-<a href="https://github.com/kanaseprathamesh568-a11y/my-portfolio-"><img src="art/button-portfolio.svg" height="50" alt="Read my portfolio"></a>
+<a href="https://kanaseprathamesh568-a11y.github.io/my-portfolio-/"><img src="art/button-portfolio.svg" height="50" alt="Read my portfolio"></a>
 <a href="https://www.linkedin.com/in/prathamesh-kanase-a64723430"><img src="art/button-linkedin.svg" height="50" alt="LinkedIn"></a>
 </p>
 
