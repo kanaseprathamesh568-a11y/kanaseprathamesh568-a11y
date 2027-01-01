@@ -1,0 +1,31 @@
+name: Redraw the skyline
+
+on:
+  schedule:
+    - cron: "17 1 * * *"   # every day, 6:47 am in India
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ["scripts/**", ".github/workflows/skyline.yml"]
+
+permissions:
+  contents: write
+
+concurrency: skyline
+
+jobs:
+  redraw:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - run: python3 scripts/skyline.py
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Save the new skyline if it changed
+        run: |
+          git add art/skyline.svg
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Redraw the skyline"
+          git push
